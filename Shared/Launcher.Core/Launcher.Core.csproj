@@ -5,4 +5,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(DeceivePayloadPath)' != '' and '$(DeceiveLicensePath)' != ''">
+    <EmbeddedResource Include="$(DeceivePayloadPath)" LogicalName="Launcher.Core.Deceive.exe" />
+    <EmbeddedResource Include="$(DeceiveLicensePath)" LogicalName="Launcher.Core.Deceive-GPL-3.0.txt" />
+  </ItemGroup>
 </Project>
