@@ -1,12 +1,28 @@
 [CmdletBinding()]
 param(
     [ValidateSet("Deceive", "Original")]
-    [string]$Naming = "Deceive",
+    [string]$Naming,
 
     [string]$LauncherFolder
 )
 
 $ErrorActionPreference = "Stop"
+
+# Ask which shortcut names to use when no naming option was supplied.
+if ([string]::IsNullOrWhiteSpace($Naming)) {
+    Write-Host ""
+    Write-Host "Choose desktop shortcut names:" -ForegroundColor Cyan
+    Write-Host "  1. Deceive League of Legends / Deceive Teamfight Tactics"
+    Write-Host "  2. League of Legends / Teamfight Tactics"
+    do {
+        $choice = (Read-Host "Enter 1 or 2").Trim()
+        switch ($choice) {
+            "1" { $Naming = "Deceive" }
+            "2" { $Naming = "Original" }
+            default { Write-Host "Please enter 1 or 2." -ForegroundColor Yellow }
+        }
+    } until (-not [string]::IsNullOrWhiteSpace($Naming))
+}
 
 # Use the script's folder when run from the ZIP, or the current folder if pasted.
 if ([string]::IsNullOrWhiteSpace($LauncherFolder)) {
