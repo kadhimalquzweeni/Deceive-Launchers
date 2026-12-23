@@ -17,8 +17,8 @@ if ([string]::IsNullOrWhiteSpace($desktop) -or -not (Test-Path -LiteralPath $des
 }
 
 $launchers = @(
-    [pscustomobject]@{ File = "Deceive-LoL.exe"; Name = "League of Legends" }
-    [pscustomobject]@{ File = "Deceive-TFT.exe"; Name = "Teamfight Tactics" }
+    [pscustomobject]@{ File = "Deceive-LoL.exe"; Name = "Deceive League of Legends" }
+    [pscustomobject]@{ File = "Deceive-TFT.exe"; Name = "Deceive Teamfight Tactics" }
 )
 
 # Check both launchers exist before creating either shortcut.
