@@ -1,24 +1,49 @@
 # Deceive Launchers
 
-Four lightweight Windows launchers for the original Deceive application.
+Four lightweight Windows launchers for starting the original Deceive application directly into a selected Riot game.
 
-| Executable | Game |
+| Executable | Starts |
 |---|---|
-| Deceive-LoL.exe | League of Legends |
-| Deceive-TFT.exe | Teamfight Tactics |
-| Deceive-VALORANT.exe | VALORANT |
-| Deceive-LoR.exe | Legends of Runeterra |
+| `Deceive-LoL.exe` | League of Legends |
+| `Deceive-TFT.exe` | Teamfight Tactics |
+| `Deceive-VALORANT.exe` | VALORANT |
+| `Deceive-LoR.exe` | Legends of Runeterra |
 
-Each launcher starts the original `Deceive.exe` with its supported game argument. Place the launcher executables in the same folder as `Deceive.exe` before running them.
+Each launcher passes the supported game argument to the original `Deceive.exe`. These launchers do not contain or replace Deceive itself.
+
+## How to use
+
+1. Download Deceive from [the original project's releases](https://github.com/molenzwiebel/Deceive/releases).
+2. Extract the original Deceive release.
+3. Place the launcher executables in the same folder as `Deceive.exe`.
+4. Run the launcher for the game you want.
+
+The launcher checks for `Deceive.exe` beside itself and displays an error if it cannot find it.
 
 ## Build
 
-Open `Deceive-Launchers.sln` in Visual Studio 2022 with the .NET 10 SDK, or run `./Scripts/Build-All.ps1` in PowerShell. The script publishes self-contained, single-file win-x64 executables under `dist/`.
+Requirements: Windows and the .NET 10 SDK (Visual Studio 2022 or newer with .NET 10 support).
 
-## Icons
+Open `Deceive-Launchers.slnx` in Visual Studio, or run this from PowerShell:
 
-Place the four multi-resolution `.ico` files in `Assets/Icons/` using the exact names in `Assets/Icons/README.md`, then rebuild. Each icon is embedded in its corresponding executable.
+```powershell
+./Scripts/Build-All.ps1
+```
 
-## Note
+The script publishes four self-contained, single-file, 64-bit Windows executables into separate folders under `dist/`. GitHub Actions also builds them on pushes to `master` and makes the executables available as a workflow artifact.
 
-The launchers have their own executable icons in Explorer. The original Deceive process still owns the notification-area icon; these wrappers do not modify Deceive's tray icon.
+## Custom icons
+
+Upload one multi-resolution `.ico` file per game to `Assets/Icons/` using the exact filenames listed in [Assets/Icons/README.md](Assets/Icons/README.md). Rebuild afterwards; each icon is embedded into its matching executable.
+
+## Important distinction
+
+The launchers have their own executable icons in Windows Explorer and can be pinned as separate launcher entries. Once started, the original Deceive application owns its notification-area icon and process. These wrappers do not change Deceive's own tray icon or create separate Deceive tray instances.
+
+## Project layout
+
+- `Launchers/` — one executable project per game.
+- `Shared/Launcher.Core/` — shared launch and error-handling logic.
+- `Assets/Icons/` — game-specific executable icons.
+- `Scripts/Build-All.ps1` — builds and publishes all four launchers.
+- `.github/workflows/build.yml` — automated Windows build.
