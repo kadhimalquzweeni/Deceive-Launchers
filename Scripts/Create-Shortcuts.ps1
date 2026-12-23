@@ -8,8 +8,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# When run from the extracted ZIP, use the script's own folder.
-# When pasted into an interactive PowerShell window, use the current folder.
+# Use the script's folder when run from the ZIP, or the current folder if pasted.
 if ([string]::IsNullOrWhiteSpace($LauncherFolder)) {
     if (-not [string]::IsNullOrWhiteSpace($PSScriptRoot)) {
         $LauncherFolder = $PSScriptRoot
@@ -20,28 +19,31 @@ if ([string]::IsNullOrWhiteSpace($LauncherFolder)) {
 }
 
 $LauncherFolder = (Resolve-Path -LiteralPath $LauncherFolder -ErrorAction Stop).Path
-
 $desktop = [Environment]::GetFolderPath([Environment+SpecialFolder]::DesktopDirectory)
+
 if ([string]::IsNullOrWhiteSpace($desktop) -or -not (Test-Path -LiteralPath $desktop -PathType Container)) {
     throw "Could not find the Windows Desktop folder."
 }
 
+if ($Naming -eq "Deceive") {
+    $leagueName = "Deceive League of Legends"
+    $tftName = "Deceive Teamfight Tactics"
+}
+else {
+    $leagueName = "League of Legends"
+    $tftName = "Teamfight Tactics"
+}
+
 $launchers = @(
-    [pscustomobject]@{
-        File = "Deceive-LoL.exe"
-        Name = if ($Naming -eq "Deceive") { "Deceive League of Legends" } else { "League of Legends" }
-    }
-    [pscustomobject]@{
-        File = "Deceive-TFT.exe"
-        Name = if ($Naming -eq "Deceive") { "Deceive Teamfight Tactics" } else { "Teamfight Tactics" }
-    }
+    [pscustomobject]@{ File = "Deceive-LoL.exe"; Name = $leagueName }
+    [pscustomobject]@{ File = "Deceive-TFT.exe"; Name = $tftName }
 )
 
+# Validate both files before creating either shortcut.
 foreach ($launcher in $launchers) {
     $target = Join-Path $LauncherFolder $launcher.File
-
     if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
-        throw "Could not find $($launcher.File) in '$LauncherFolder'. Make sure you extracted the ZIP and kept this script beside both launcher EXEs."
+        throw "Could not find $($launcher.File) in '$LauncherFolder'. Extract the ZIP and keep this script beside both launcher EXEs."
     }
 }
 
@@ -49,7 +51,7 @@ try {
     $shell = New-Object -ComObject WScript.Shell
 }
 catch {
-    throw "Windows shortcut creation is unavailable. Run this script in Windows PowerShell on Windows. Details: $($_.Exception.Message)"
+    throw "Windows shortcut creation is unavailable. Run this script on Windows. Details: $($_.Exception.Message)"
 }
 
 foreach ($launcher in $launchers) {
