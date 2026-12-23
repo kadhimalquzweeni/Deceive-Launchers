@@ -13,23 +13,38 @@ public static class Launcher
     {
         try
         {
-            var installDirectory = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Deceive-Launchers",
-                PayloadVersion);
+            // The combined ZIP keeps one shared Deceive copy beside both launchers.
+            var portableDirectory = Path.Combine(AppContext.BaseDirectory, "Deceive");
+            var portableExe = Path.Combine(portableDirectory, "Deceive.exe");
+            string deceivePath;
+            string workingDirectory;
 
-            Directory.CreateDirectory(installDirectory);
+            if (File.Exists(portableExe))
+            {
+                deceivePath = portableExe;
+                workingDirectory = portableDirectory;
+            }
+            else
+            {
+                // Standalone launchers fall back to their embedded Deceive payload.
+                var installDirectory = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "Deceive-Launchers",
+                    PayloadVersion);
 
-            var deceivePath = Path.Combine(installDirectory, "Deceive.exe");
-            var licensePath = Path.Combine(installDirectory, "Deceive-GPL-3.0.txt");
+                Directory.CreateDirectory(installDirectory);
+                deceivePath = Path.Combine(installDirectory, "Deceive.exe");
+                workingDirectory = installDirectory;
+                var licensePath = Path.Combine(installDirectory, "Deceive-GPL-3.0.txt");
 
-            ExtractResourceIfMissing("Launcher.Core.Deceive.exe", deceivePath);
-            ExtractResourceIfMissing("Launcher.Core.Deceive-GPL-3.0.txt", licensePath);
+                ExtractResourceIfMissing("Launcher.Core.Deceive.exe", deceivePath);
+                ExtractResourceIfMissing("Launcher.Core.Deceive-GPL-3.0.txt", licensePath);
+            }
 
             var startInfo = new ProcessStartInfo
             {
                 FileName = deceivePath,
-                WorkingDirectory = installDirectory,
+                WorkingDirectory = workingDirectory,
                 UseShellExecute = false
             };
             startInfo.ArgumentList.Add(gameArgument);
