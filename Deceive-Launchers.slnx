@@ -1,1 +1,7 @@
-<Solution />
+<Solution>
+  <Project Path="Shared/Launcher.Core/Launcher.Core.csproj" />
+  <Project Path="Launchers/Deceive-LoL/Deceive-LoL.csproj" />
+  <Project Path="Launchers/Deceive-TFT/Deceive-TFT.csproj" />
+  <Project Path="Launchers/Deceive-VALORANT/Deceive-VALORANT.csproj" />
+  <Project Path="Launchers/Deceive-LoR/Deceive-LoR.csproj" />
+</Solution>
