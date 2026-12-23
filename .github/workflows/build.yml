@@ -1,0 +1,36 @@
+name: Build launchers
+
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - "**.cs"
+      - "**.csproj"
+      - "**.slnx"
+      - "Assets/Icons/**"
+      - "Scripts/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish launchers
+        shell: pwsh
+        run: ./Scripts/Build-All.ps1
+      - name: Upload launcher executables
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deceive-Launchers-win-x64
+          path: dist/*/*.exe
+          if-no-files-found: error
