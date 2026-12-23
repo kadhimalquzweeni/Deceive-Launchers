@@ -30,6 +30,21 @@ Each standalone launcher is a self-contained, single-file Windows x64 executable
 
 The portable ZIP contains only one copy of `Deceive.exe`, shared by both launchers. It also includes `Create-Desktop-Shortcuts.ps1`, which creates desktop shortcuts named “Deceive League of Legends” and “Deceive Teamfight Tactics”. It creates both shortcuts automatically; no prompt or command-line options are needed. Keep the launchers beside the `Deceive` folder.
 
+## Repository layout
+
+```text
+.github/workflows/       GitHub Actions build and release workflow
+Assets/Icons/             Launcher application icons
+Launchers/Deceive-LoL/    League of Legends launcher project
+Launchers/Deceive-TFT/    Teamfight Tactics launcher project
+Shared/Launcher.Core/     Shared launcher and Deceive integration code
+Scripts/                  Build and desktop-shortcut PowerShell scripts
+Deceive-Launchers.slnx    Visual Studio solution
+README.md                 Project overview and usage instructions
+```
+
+Build output is generated locally in `dist/` and is not part of the source tree.
+
 ## Build
 
 Requirements: Windows, .NET 10 SDK, Visual Studio Build Tools/MSBuild, and NuGet.
