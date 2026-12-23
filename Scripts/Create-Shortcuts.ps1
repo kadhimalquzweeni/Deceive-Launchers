@@ -11,15 +11,15 @@ $ErrorActionPreference = "Stop"
 # Ask which shortcut names to use when no naming option was supplied.
 if ([string]::IsNullOrWhiteSpace($Naming)) {
     Write-Host ""
-    Write-Host "Choose desktop shortcut names:" -ForegroundColor Cyan
-    Write-Host "  1. Deceive League of Legends / Deceive Teamfight Tactics"
-    Write-Host "  2. League of Legends / Teamfight Tactics"
+    Write-Host "Use Deceive-prefixed shortcut names?" -ForegroundColor Cyan
+    Write-Host "Y = Deceive League of Legends / Deceive Teamfight Tactics"
+    Write-Host "N = League of Legends / Teamfight Tactics"
     do {
-        $choice = (Read-Host "Enter 1 or 2").Trim()
-        switch ($choice) {
-            "1" { $Naming = "Deceive" }
-            "2" { $Naming = "Original" }
-            default { Write-Host "Please enter 1 or 2." -ForegroundColor Yellow }
+        $choice = (Read-Host "Type Y or N").Trim()
+        switch -Regex ($choice) {
+            "^(Y|YES)$" { $Naming = "Deceive" }
+            "^(N|NO)$"  { $Naming = "Original" }
+            default { Write-Host "Please type Y or N." -ForegroundColor Yellow }
         }
     } until (-not [string]::IsNullOrWhiteSpace($Naming))
 }
