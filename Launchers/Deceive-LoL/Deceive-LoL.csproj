@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Deceive-LoL</AssemblyName>
-    <ApplicationIcon Condition="Exists('../../Assets/Icons/Deceive-LoL.ico')">../../Assets/Icons/Deceive-LoL.ico</ApplicationIcon>
+    <ApplicationIcon Condition="Exists('../../Assets/Icons/League Deceive Badge.ico')">../../Assets/Icons/League Deceive Badge.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../../Shared/Launcher.Core/Launcher.Core.csproj" /></ItemGroup>
 </Project>
