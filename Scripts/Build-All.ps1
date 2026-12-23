@@ -88,50 +88,8 @@ https://github.com/molenzwiebel/Deceive/tree/18629fdd7afdcf0c18d17d1dcfe44b0f5da
 The accompanying Deceive-GPL-3.0.txt file contains the license.
 '@ | Set-Content -Path (Join-Path $portable "README.txt") -Encoding utf8
 
-# Include the shortcut helper in the portable bundle.
-@'
-[CmdletBinding()]
-param(
-    [ValidateSet("Deceive", "Original")]
-    [string]$Naming = "Deceive",
-
-    [string]$LauncherFolder = $PSScriptRoot
-)
-
-$ErrorActionPreference = "Stop"
-
-$desktop = [Environment]::GetFolderPath("Desktop")
-$shell = New-Object -ComObject WScript.Shell
-
-$launchers = @(
-    @{
-        File = "Deceive-LoL.exe"
-        Name = if ($Naming -eq "Deceive") { "Deceive League of Legends" } else { "League of Legends" }
-    },
-    @{
-        File = "Deceive-TFT.exe"
-        Name = if ($Naming -eq "Deceive") { "Deceive Teamfight Tactics" } else { "Teamfight Tactics" }
-    }
-)
-
-foreach ($launcher in $launchers) {
-    $target = Join-Path $LauncherFolder $launcher.File
-
-    if (-not (Test-Path -LiteralPath $target -PathType Leaf)) {
-        Write-Warning "Launcher not found: $target"
-        continue
-    }
-
-    $shortcutPath = Join-Path $desktop "$($launcher.Name).lnk"
-    $shortcut = $shell.CreateShortcut($shortcutPath)
-    $shortcut.TargetPath = (Resolve-Path -LiteralPath $target).Path
-    $shortcut.WorkingDirectory = (Resolve-Path -LiteralPath $LauncherFolder).Path
-    $shortcut.IconLocation = "$target,0"
-    $shortcut.Save()
-
-    Write-Host "Created: $shortcutPath" -ForegroundColor Green
-}
-'@ | Set-Content -Path (Join-Path $portable "Create-Shortcuts.ps1") -Encoding utf8
+# Include the maintained shortcut helper in the portable bundle.
+Copy-Item (Join-Path $PSScriptRoot "Create-Shortcuts.ps1") (Join-Path $portable "Create-Shortcuts.ps1")
 
 $portableZip = Join-Path $dist "Deceive-Launchers-Portable-win-x64.zip"
 Compress-Archive -Path (Join-Path $portable "*") -DestinationPath $portableZip -CompressionLevel Optimal
