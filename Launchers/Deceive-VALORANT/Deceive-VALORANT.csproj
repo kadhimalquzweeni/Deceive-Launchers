@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Deceive-VALORANT</AssemblyName>
+    <ApplicationIcon Condition="Exists('../../Assets/Icons/Deceive-VALORANT.ico')">../../Assets/Icons/Deceive-VALORANT.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../Shared/Launcher.Core/Launcher.Core.csproj" /></ItemGroup>
+</Project>
