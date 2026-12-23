@@ -3,7 +3,8 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root "dist"
 $deceiveCommit = "18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925"
-$tempRoot = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { $env:TEMP }`n$deceiveSource = Join-Path $tempRoot "Deceive-source"
+$tempRoot = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { $env:TEMP }
+$deceiveSource = Join-Path $tempRoot "Deceive-source"
 
 if (Test-Path $dist) {
     Remove-Item $dist -Recurse -Force
