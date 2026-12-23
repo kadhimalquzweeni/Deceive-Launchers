@@ -1,8 +1,9 @@
-name: Build launchers
+name: Build and release standalone launchers
 
 on:
   push:
     branches: [ master ]
+    tags: [ "v*" ]
     paths:
       - "**.cs"
       - "**.csproj"
@@ -13,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -25,12 +26,29 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Publish launchers
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Build standalone launchers
         shell: pwsh
         run: ./Scripts/Build-All.ps1
-      - name: Upload launcher executables
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Deceive-Launchers-win-x64
-          path: dist/*/*.exe
+          path: dist/*.exe
           if-no-files-found: error
+      - name: Publish GitHub release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Deceive Launchers ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            Standalone Windows x64 launchers for League of Legends and Teamfight Tactics.
+
+            Each executable includes the Deceive application payload. You do not need to download or install Deceive separately. On first run, the launcher extracts its embedded Deceive payload into your local AppData folder and starts the selected game.
+
+            Deceive is included under the GNU GPL v3.0. Its unmodified source is available at https://github.com/molenzwiebel/Deceive/tree/18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925 and the license is embedded in each launcher and extracted alongside Deceive.exe.
+          files: |
+            dist/Deceive-LoL.exe
+            dist/Deceive-TFT.exe
