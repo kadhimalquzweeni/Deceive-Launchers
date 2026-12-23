@@ -33,7 +33,7 @@ Run from PowerShell:
 
 The script checks out the pinned upstream Deceive source revision, builds it, embeds its executable and GPL license into each launcher, and publishes the two standalone executables into `dist/`.
 
-GitHub Actions builds the launchers on pushes to `master`. Pushing a version tag such as `v1.0.0` also creates a GitHub Release containing exactly the two executables.
+GitHub Actions builds the launchers on pushes to `master`. When you publish a GitHub Release with a version tag such as `v1.0.0`, the release workflow builds the launchers and automatically attaches exactly the two executables.
 
 ## Custom icons
 
