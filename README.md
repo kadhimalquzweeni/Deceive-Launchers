@@ -28,7 +28,7 @@ Each standalone launcher is a self-contained, single-file Windows x64 executable
 2. Keep the two launcher executables and the `Deceive` folder together.
 3. Run `Deceive-LoL.exe` for League of Legends or `Deceive-TFT.exe` for Teamfight Tactics.
 
-The portable ZIP contains only one copy of `Deceive.exe`, shared by both launchers. It also includes `Create-Shortcuts.ps1` for creating desktop shortcuts. Run it from the extracted folder with `./Create-Shortcuts.ps1 -Naming Deceive` or use `-Naming Original` for shortcuts named simply “League of Legends” and “Teamfight Tactics”. Keep the launchers beside the `Deceive` folder.
+The portable ZIP contains only one copy of `Deceive.exe`, shared by both launchers. It also includes `Create-Shortcuts.ps1` for creating desktop shortcuts. Run `./Create-Shortcuts.ps1` from the extracted folder and choose option 1 for “Deceive League of Legends” / “Deceive Teamfight Tactics”, or option 2 for “League of Legends” / “Teamfight Tactics”. You can also select a naming style directly with `-Naming Deceive` or `-Naming Original`. Keep the launchers beside the `Deceive` folder.
 
 ## Build
 
