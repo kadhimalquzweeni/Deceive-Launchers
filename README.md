@@ -1,25 +1,34 @@
 # Deceive Launchers
 
-Two standalone Windows launchers for appearing offline in **League of Legends** and **Teamfight Tactics**.
+Windows x64 launchers for appearing offline in **League of Legends** and **Teamfight Tactics**.
 
-| Download | Starts |
+## Downloads
+
+| Download | Starts / contains |
 |---|---|
-| `Deceive-LoL.exe` | League of Legends |
-| `Deceive-TFT.exe` | Teamfight Tactics |
+| `Deceive-LoL.exe` | Standalone League of Legends launcher with Deceive included |
+| `Deceive-TFT.exe` | Standalone Teamfight Tactics launcher with Deceive included |
+| `Deceive-Launchers-Portable-win-x64.zip` | Both lightweight launchers and one shared Deceive copy |
 
-## Download and use
+## Use the standalone launchers
 
 1. Open the repository's [Releases](https://github.com/kadhimalquzweeni/Deceive-Launchers/releases) page.
-2. Download either `Deceive-LoL.exe` or `Deceive-TFT.exe`.
-3. Run the executable. You do **not** need to download or install Deceive separately.
+2. Download `Deceive-LoL.exe` or `Deceive-TFT.exe`.
+3. Run the executable. No separate Deceive installation is required.
 
-Each launcher is a self-contained, single-file Windows x64 executable. It contains the original Deceive application and the .NET 10 launcher runtime. On first run, it extracts Deceive into:
+Each standalone launcher is a self-contained, single-file Windows x64 executable. On first run, it extracts its embedded Deceive payload into:
 
 ```
 %LOCALAPPDATA%\Deceive-Launchers\1.18.0-18629fdd\
 ```
 
-It then starts Deceive with the correct game selection. The extracted files are managed automatically; there is no separate setup wizard or Deceive installer.
+## Use the portable ZIP
+
+1. Download and extract `Deceive-Launchers-Portable-win-x64.zip`.
+2. Keep the two launcher executables and the `Deceive` folder together.
+3. Run `Deceive-LoL.exe` for League of Legends or `Deceive-TFT.exe` for Teamfight Tactics.
+
+The portable ZIP contains only one copy of `Deceive.exe`, shared by both launchers. Do not move the launchers away from the `Deceive` folder.
 
 ## Build
 
@@ -31,21 +40,14 @@ Run from PowerShell:
 ./Scripts/Build-All.ps1
 ```
 
-The script checks out the pinned upstream Deceive source revision, builds it, embeds its executable and GPL license into each launcher, and publishes the two standalone executables into `dist/`.
-
-GitHub Actions builds the launchers on pushes to `master`. When you publish a GitHub Release with a version tag such as `v1.0.0`, the release workflow builds the launchers and automatically attaches exactly the two executables.
+The script checks out and builds a pinned upstream Deceive source revision. It produces the two standalone executables and a portable ZIP containing two launchers plus one shared Deceive payload. GitHub Actions builds these assets on pushes to `master` and attaches them to a published GitHub Release.
 
 ## Custom icons
 
-Upload multi-resolution `.ico` files into [Assets/Icons](Assets/Icons/) using these exact names:
-
-- `Deceive-LoL.ico`
-- `Deceive-TFT.ico`
-
-The icons are embedded into their matching launcher executables when present.
+The launcher projects use the supplied multi-resolution icons in [Assets/Icons](Assets/Icons/).
 
 ## Deceive and licensing
 
-Deceive is an independent open-source project by [molenzwiebel](https://github.com/molenzwiebel/Deceive), licensed under the GNU General Public License v3.0. This repository builds and redistributes an unmodified Deceive binary from pinned source revision [18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925](https://github.com/molenzwiebel/Deceive/tree/18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925). The GPL license text is embedded in each launcher and written beside the extracted Deceive executable.
+Deceive is an independent open-source project by [molenzwiebel](https://github.com/molenzwiebel/Deceive), licensed under the GNU General Public License v3.0. This repository builds and redistributes an unmodified Deceive binary from pinned source revision [18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925](https://github.com/molenzwiebel/Deceive/tree/18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925). The GPL license is included with the standalone payload extraction and in the portable ZIP beside the shared Deceive executable.
 
 The launchers have their own Windows executable icons. Deceive itself continues to own its notification-area icon and process.
