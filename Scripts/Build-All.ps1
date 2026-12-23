@@ -80,8 +80,7 @@ Both launchers use the single shared copy of Deceive in the Deceive folder.
 Keep the Deceive folder beside the launcher executables. No separate Deceive
 installation is required.
 
-To create desktop shortcuts, run Create-Shortcuts.ps1 and choose option 1
-(Deceive-prefixed names) or 2 (original game names). You can also pass
+To create desktop shortcuts, run Create-Shortcuts.ps1 and type Y for Deceive-prefixed names or N for the original game names. You can also pass
 -Naming Deceive or -Naming Original to select a style without prompting.
 
 Deceive is distributed under GNU GPL v3.0. Its unmodified source revision is:
