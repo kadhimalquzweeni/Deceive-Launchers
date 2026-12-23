@@ -47,7 +47,11 @@ jobs:
           name: Deceive Launchers ${{ github.ref_name }}
           generate_release_notes: true
           body: |
-            Windows x64 launchers for League of Legends and Teamfight Tactics.\n\nStandalone downloads each contain Deceive. The portable ZIP contains two lightweight launchers and one shared Deceive application folder. Keep the Deceive folder beside the launchers. No separate Deceive installation is required.\n\nDeceive is distributed under GNU GPL v3.0. Its unmodified source is available at https://github.com/molenzwiebel/Deceive/tree/18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925; the ZIP includes the license.
+            Windows x64 launchers for League of Legends and Teamfight Tactics.
+            
+            Standalone downloads each contain Deceive. The portable ZIP contains two lightweight launchers and one shared Deceive application folder. Keep the Deceive folder beside the launchers. No separate Deceive installation is required.
+            
+            Deceive is distributed under GNU GPL v3.0. Its unmodified source is available at https://github.com/molenzwiebel/Deceive/tree/18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925; the ZIP includes the license.
           files: |
             dist/Deceive-LoL.exe
             dist/Deceive-TFT.exe
