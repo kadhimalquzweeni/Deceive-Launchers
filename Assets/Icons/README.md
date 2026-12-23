@@ -1,8 +1,8 @@
 # Launcher icons
 
-Upload one multi-resolution Windows icon file for each supported launcher into this folder using these exact filenames:
+The two launcher projects use these multi-resolution Windows icon files:
 
-- `Deceive-LoL.ico`
-- `Deceive-TFT.ico`
+- `League Deceive Badge.ico` — League of Legends launcher
+- `TFT Deceive Badge.ico` — Teamfight Tactics launcher
 
-Use multi-resolution ICO files where possible (16, 24, 32, 48, 64, 128 and 256 px). The projects automatically embed the matching icon when it exists. Until you upload an icon, the launcher will build with the default executable icon.
+Keep these assets in this folder. They are embedded into their corresponding launcher executables during publishing.
