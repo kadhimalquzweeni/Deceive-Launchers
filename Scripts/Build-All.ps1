@@ -80,7 +80,7 @@ Both launchers use the single shared copy of Deceive in the Deceive folder.
 Keep the Deceive folder beside the launcher executables. No separate Deceive
 installation is required.
 
-To create desktop shortcuts with the original game names, run Create-Desktop-Shortcuts.ps1.
+To create desktop shortcuts with the original game names, double-click Create-Desktop-Shortcuts.cmd. It opens PowerShell and keeps the window open so you can read the result.
 
 Deceive is distributed under GNU GPL v3.0. Its unmodified source revision is:
 https://github.com/molenzwiebel/Deceive/tree/18629fdd7afdcf0c18d17d1dcfe44b0f5da8e925
@@ -89,6 +89,7 @@ The accompanying Deceive-GPL-3.0.txt file contains the license.
 
 # Include the shortcut helper, preserving the original game names.
 Copy-Item (Join-Path $PSScriptRoot "Create-Desktop-Shortcuts.ps1") (Join-Path $portable "Create-Desktop-Shortcuts.ps1")
+Copy-Item (Join-Path $PSScriptRoot "Create-Desktop-Shortcuts.cmd") (Join-Path $portable "Create-Desktop-Shortcuts.cmd")
 
 $portableZip = Join-Path $dist "Deceive-Launchers-Portable-win-x64.zip"
 Compress-Archive -Path (Join-Path $portable "*") -DestinationPath $portableZip -CompressionLevel Optimal
